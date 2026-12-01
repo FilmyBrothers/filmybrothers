@@ -55,20 +55,23 @@ team portraits use the images hosted by the Filmy Brothers GoDaddy site.
    VITE_SUPABASE_ADMIN_USER_ID=the-admin-user-uuid
    RESEND_API_KEY=re_your_resend_api_key
    CONTACT_FROM_EMAIL=Filmy Brothers Website <website@filmybrothers.com>
-   CONTACT_NOTIFICATION_TO=info@filmybrothers.com
+   CONTACT_NOTIFICATION_TO=filmybrothersofficial@gmail.com
    ```
 
 7. Create a Resend account and verify `filmybrothers.com` under **Domains**.
    Add the DNS records Resend provides to GoDaddy. Create a Resend API key and
    use it for `RESEND_API_KEY`; set `CONTACT_FROM_EMAIL` to an address on the
    verified domain. `CONTACT_NOTIFICATION_TO` defaults to
-   `info@filmybrothers.com`.
+   `filmybrothersofficial@gmail.com`. Resend's free plan can be used within
+   its current sending quotas.
 8. For Netlify, add all six variables in **Site configuration → Environment
    variables**, then redeploy. Keep `RESEND_API_KEY` as a server-only variable:
    it must not use the `VITE_` prefix. Ensure `VITE_SUPABASE_URL` and
    `VITE_SUPABASE_ANON_KEY` are available to both the build and Netlify
-   Functions. The News & Events preview uses a Netlify Function to retrieve
-   public page metadata safely; the saved link must exist in `news_events`.
+   Functions. Contact messages and new newsletter sign-ups are emailed to the
+   address in `CONTACT_NOTIFICATION_TO`. The News & Events preview uses a
+   Netlify Function to retrieve public page metadata safely; the saved link
+   must exist in `news_events`.
    For local email or link-preview testing, run the site with `npx netlify dev`
    so the Netlify Functions are available.
 9. To enable **Forgot password?**, open **Authentication → URL Configuration**.
@@ -108,10 +111,11 @@ and footer navigation links jump to the matching page sections. The form
 lets the admin classify each video as a short or feature film, original song,
 music video, teaser, trailer, behind-the-scenes video, or other. The seed can be
 safely rerun to fill missing entries and refresh the original entries. Contact
-messages are stored in Supabase and emailed to `info@filmybrothers.com` through
-the Netlify contact-notification function and Resend. The contact form does not
-accept file attachments. Newsletter sign-ups are stored in Supabase and do not send email
-notifications. Never put the Supabase `service_role` key or Resend API key in
+messages and newsletter sign-ups are stored in Supabase and emailed to
+`filmybrothersofficial@gmail.com` through Netlify Functions and Resend. If an
+email notification fails, the Supabase submission remains saved and the site
+shows a warning. The contact form does not accept file attachments. Never put
+the Supabase `service_role` key or Resend API key in
 frontend code or in a `VITE_` variable. The publishable/anon key is intended
 for browser use; the database and private storage row-level security policies
 enforce access.

@@ -5,11 +5,30 @@ import {
   FaInstagram,
   FaLocationDot,
   FaPhone,
+  FaWhatsapp,
   FaYoutube,
 } from "react-icons/fa6";
 import { adminUserId, supabase } from "./lib/supabase.js";
 
 const godaddyAssetBase = "https://img1.wsimg.com/isteam/ip/0524fa53-f273-48a9-8b1e-fd605178a740/";
+
+const videoTypeOptions = [
+  { value: "Movie", label: "Movie" },
+  { value: "Short Film", label: "Short Film" },
+  { value: "Feature Film", label: "Feature Film" },
+  { value: "Original Song", label: "Original Song" },
+  { value: "Music Video", label: "Music Video" },
+  { value: "Teaser", label: "Teaser" },
+  { value: "Trailer", label: "Trailer" },
+  { value: "Behind The Scenes", label: "Behind The Scenes" },
+  { value: "Other", label: "Other" },
+];
+
+function normalizeVideoType(type) {
+  return videoTypeOptions.find((option) => option.value.toLowerCase() === type?.toLowerCase())?.value
+    || type
+    || "Other";
+}
 
 const storyCards = [
   {
@@ -37,11 +56,6 @@ const storyCards = [
     title: "Business Head",
     image: "https://img1.wsimg.com/isteam/ip/0524fa53-f273-48a9-8b1e-fd605178a740/1000300042.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:72.25%25/rs=w:730,h:730,cg:true/fx-gs",
     description: "Payal Sharma is a dynamic professional with a strong understanding of business development, strategic planning and relationship management. With a keen interest in the entertainment industry, she brings a focused and result-oriented approach to building business opportunities and fostering long-term partnerships. As the Business Head at Filmy Brothers, Payal plays a key role in driving business growth, developing strategic collaborations and managing relationships with industry partners, brands, studios and other stakeholders. Her approach combines business acumen with an understanding of the evolving entertainment landscape, helping Filmy Brothers expand its creative and commercial opportunities.",
-  },
-  {
-    title: "Storyteller",
-    image: "https://img1.wsimg.com/isteam/getty/2207977605/:/cr=t:0%25,l:21.01%25,w:66.67%25,h:100%25/rs=w:730,h:730,cg:true/fx-gs",
-    description: "Harshita Shrimali is a passionate screenwriter and storyteller with a keen interest in Indian cinema and contemporary storytelling. With a creative approach to writing, she focuses on developing engaging narratives, relatable characters and emotionally compelling stories. As part of the creative team at Filmy Brothers, she contributes to the development of stories, screenplays and dialogues across films and digital content. Her writing reflects a fresh perspective and a strong understanding of character-driven storytelling, with a focus on creating stories that connect with audiences.",
   },
 ];
 
@@ -249,24 +263,12 @@ function Header() {
   );
 }
 
-function Hero({ featuredFilm }) {
+function Hero() {
   return (
     <section className="hero" id="home">
-      {featuredFilm && (
-        <img
-          className="hero-backdrop"
-          src={`https://img.youtube.com/vi/${featuredFilm.id}/maxresdefault.jpg`}
-          alt=""
-          fetchPriority="high"
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = `https://img.youtube.com/vi/${featuredFilm.id}/hqdefault.jpg`;
-          }}
-        />
-      )}
       <iframe
         className="hero-video-backdrop"
-        src="https://player.vimeo.com/video/1014071172?h=91c2d6b5df&autoplay=1&loop=1&autopause=0&muted=1&title=0&byline=0&portrait=0&controls=0"
+        src="https://player.vimeo.com/video/1014071172?h=91c2d6b5df&background=1&autoplay=1&loop=1&autopause=0&muted=1&playsinline=1&title=0&byline=0&portrait=0&controls=0"
         title="Filmy Brothers behind-the-scenes showreel"
         allow="autoplay; fullscreen; picture-in-picture"
         loading="eager"
@@ -365,7 +367,7 @@ function FilmCard({ film, index, onPlay, isVideoOpen }) {
       <div className="film-caption">
         <div>
           <h3>{film.title}</h3>
-          <p>{film.type}</p>
+          <p>{normalizeVideoType(film.type)}</p>
         </div>
         <ArrowIcon />
       </div>
@@ -374,7 +376,16 @@ function FilmCard({ film, index, onPlay, isVideoOpen }) {
   );
 }
 
-function Films({ films, isAdmin, onAddFilm, onRemoveFilm, onReorderFilms, onPlayFilm, isVideoOpen }) {
+function Films({
+  films,
+  isAdmin,
+  onAddFilm,
+  onEditFilm,
+  onRemoveFilm,
+  onReorderFilms,
+  onPlayFilm,
+  isVideoOpen,
+}) {
   const [removingFilmId, setRemovingFilmId] = useState(null);
   const [removalError, setRemovalError] = useState("");
   const [draggedFilmId, setDraggedFilmId] = useState(null);
@@ -482,6 +493,14 @@ function Films({ films, isAdmin, onAddFilm, onRemoveFilm, onReorderFilms, onPlay
                   title="Move down"
                   type="button"
                 >↓</button>
+                <button
+                  aria-label={`Edit ${film.title}`}
+                  className="film-edit-button"
+                  onClick={() => onEditFilm(film)}
+                  type="button"
+                >
+                  Edit
+                </button>
                 <button
                   className="film-remove-button"
                   type="button"
@@ -856,7 +875,7 @@ function PosterGallery({
       setActiveIndex((index) => (
         ((index ?? publishedPosters.length - 1) - 1 + publishedPosters.length) % publishedPosters.length
       ));
-    }, 2000);
+    }, 4500);
     return () => window.clearInterval(timerId);
   }, [publishedPosters.length, reduceMotion]);
 
@@ -1218,10 +1237,12 @@ function VideoDialog({ film, onClose }) {
 
 function AdminDialog({
   mode,
+  film,
   onClose,
   onModeChange,
   onLogin,
   onAddFilm,
+  onUpdateFilm,
   onRequestPasswordReset,
   onResetPassword,
 }) {
@@ -1229,15 +1250,33 @@ function AdminDialog({
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [title, setTitle] = useState("");
+  const [filmDescription, setFilmDescription] = useState("");
   const [youtubeUrl, setYoutubeUrl] = useState("");
   const [videoType, setVideoType] = useState("Movie");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
+  useEffect(() => {
+    if (mode === "edit" && film) {
+      setTitle(film.title);
+      setYoutubeUrl(`https://www.youtube.com/watch?v=${film.id}`);
+      setVideoType(normalizeVideoType(film.type));
+      setFilmDescription(film.description || "");
+    } else if (mode === "add") {
+      setTitle("");
+      setYoutubeUrl("");
+      setVideoType("Movie");
+      setFilmDescription("");
+    }
+    setError("");
+    setMessage("");
+  }, [mode, film]);
+
   if (!mode) return null;
 
   const isLogin = mode === "login";
   const isAddingFilm = mode === "add";
+  const isEditingFilm = mode === "edit";
   const isRequestingReset = mode === "reset-request";
   const isResettingPassword = mode === "reset-password";
 
@@ -1293,15 +1332,19 @@ function AdminDialog({
         return;
       }
 
-      const addError = await onAddFilm({
+      const filmDetails = {
         title: title.trim(),
         type: videoType,
+        description: filmDescription.trim(),
         id: videoId,
-      });
-      if (addError) setError(addError);
+      };
+      const saveError = isEditingFilm
+        ? await onUpdateFilm(film.id, filmDetails)
+        : await onAddFilm(filmDetails);
+      if (saveError) setError(saveError);
     } catch (submitError) {
       console.error("The admin form could not be submitted.", submitError);
-      setError(isAddingFilm
+      setError(isAddingFilm || isEditingFilm
         ? "This film could not be saved. Check your connection and try again."
         : "The request could not be completed. Check your connection and try again.");
     }
@@ -1309,18 +1352,22 @@ function AdminDialog({
 
   const heading = isLogin
     ? "Superadmin login"
-    : isAddingFilm
-      ? "Add a film"
-      : isRequestingReset
-        ? "Reset your password"
-        : "Choose a new password";
+    : isEditingFilm
+      ? "Edit a film"
+      : isAddingFilm
+        ? "Add a film"
+        : isRequestingReset
+          ? "Reset your password"
+          : "Choose a new password";
   const description = isLogin
     ? "Sign in to manage the films in our world."
-    : isAddingFilm
-      ? "Add a YouTube video to the films grid."
-      : isRequestingReset
-        ? "Enter your admin email and we’ll send you a password reset link."
-        : "Enter a new password for your admin account.";
+    : isEditingFilm
+      ? "Update this film in the films grid."
+      : isAddingFilm
+        ? "Add a YouTube video to the films grid."
+        : isRequestingReset
+          ? "Enter your admin email and we’ll send you a password reset link."
+          : "Enter a new password for your admin account.";
 
   return (
     <div
@@ -1338,7 +1385,7 @@ function AdminDialog({
         <button className="dialog-close" type="button" onClick={onClose} aria-label="Close dialog">
           ×
         </button>
-        <p className="eyebrow"><span />{isAddingFilm ? "Film library" : "Members area"}</p>
+        <p className="eyebrow"><span />{isAddingFilm || isEditingFilm ? "Film library" : "Members area"}</p>
         <h2 id="admin-dialog-title">{heading}</h2>
         <p className="dialog-description">{description}</p>
         <form onSubmit={handleSubmit}>
@@ -1409,15 +1456,19 @@ function AdminDialog({
                   onChange={(event) => setVideoType(event.target.value)}
                   value={videoType}
                 >
-                  <option value="Movie">Movie</option>
-                  <option value="Feature film">Feature film</option>
-                  <option value="Original song">Original song</option>
-                  <option value="Music video">Music video</option>
-                  <option value="Teaser">Teaser</option>
-                  <option value="Trailer">Trailer</option>
-                  <option value="Behind the scenes">Behind the scenes</option>
-                  <option value="Other">Other</option>
+                  {videoTypeOptions.map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
                 </select>
+              </label>
+              <label>
+                Description
+                <textarea
+                  onChange={(event) => setFilmDescription(event.target.value)}
+                  placeholder="Add a short description of the film (optional)"
+                  rows={4}
+                  value={filmDescription}
+                />
               </label>
               <label>
                 YouTube link
@@ -1436,11 +1487,13 @@ function AdminDialog({
           <button className="dialog-submit" type="submit">
             {isLogin
               ? "Sign in"
-              : isAddingFilm
-                ? "Add to our films"
-                : isRequestingReset
-                  ? "Send reset link"
-                  : "Update password"} <ArrowIcon />
+              : isEditingFilm
+                ? "Save changes"
+                : isAddingFilm
+                  ? "Add to our films"
+                  : isRequestingReset
+                    ? "Send reset link"
+                    : "Update password"} <ArrowIcon />
           </button>
         </form>
         {isLogin && (
@@ -1575,12 +1628,14 @@ function Contact({ onSubmit, onSubscribe }) {
 function Newsletter({ onSubmit }) {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
+  const [warning, setWarning] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
     setStatus("");
     setError("");
+    setWarning("");
     setIsSubmitting(true);
     const form = event.currentTarget;
     const email = String(new FormData(form).get("newsletter-email") || "").trim();
@@ -1594,13 +1649,14 @@ function Newsletter({ onSubmit }) {
       setIsSubmitting(false);
     }
 
-    if (result) {
+    if (typeof result === "string") {
       setError(result);
       return;
     }
 
     form.reset();
     setStatus("You’re on the list. Thanks for subscribing.");
+    if (result?.warning) setWarning(result.warning);
   }
 
   return (
@@ -1613,6 +1669,7 @@ function Newsletter({ onSubmit }) {
       </form>
       {error && <p className="form-error" role="alert">{error}</p>}
       {status && <p className="form-success" role="status">{status}</p>}
+      {warning && <p className="form-error" role="status">{warning}</p>}
     </div>
   );
 }
@@ -1654,13 +1711,23 @@ function Footer({ isAdmin, onAdminClick, onLogout }) {
                 <FaPhone aria-hidden="true" />
                 Contact Details
               </h2>
-              <a href="mailto:filmybrothersproduction@gmail.com">filmybrothersproduction@gmail.com</a>
+              <a
+                className="footer-whatsapp-link"
+                href="https://wa.me/919619999381"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <FaWhatsapp aria-hidden="true" />
+                <span>+91 9619999381</span>
+              </a>
             </section>
             <section>
               <h2>
                 <FaEnvelope aria-hidden="true" />
-                Our Email
+                Our Emails
               </h2>
+              <a href="mailto:filmybrothersproduction@gmail.com">filmybrothersproduction@gmail.com</a>
+              <br />
               <a href="mailto:info@filmybrothers.com">info@filmybrothers.com</a>
             </section>
           </div>
@@ -1707,6 +1774,7 @@ export default function App() {
   const [postersLoading, setPostersLoading] = useState(Boolean(supabase));
   const [appError, setAppError] = useState("");
   const [playingFilm, setPlayingFilm] = useState(null);
+  const [editingFilm, setEditingFilm] = useState(null);
   const [editingNewsEvent, setEditingNewsEvent] = useState(null);
   useEffect(() => {
     if (!showAdminWelcome) return undefined;
@@ -1989,7 +2057,7 @@ export default function App() {
         title: film.title,
         youtube_id: film.id,
         type: film.type,
-        description: "",
+        description: film.description,
         sort_order: sortOrder,
       })
       .select("id, title, youtube_id, type, description, sort_order")
@@ -2012,6 +2080,45 @@ export default function App() {
     ]);
     setAppError("");
     setDialogMode(null);
+    return null;
+  }
+
+  async function updateFilm(originalId, film) {
+    if (!supabase) return "Supabase is not configured.";
+
+    const { data, error } = await supabase
+      .from("films")
+      .update({
+        title: film.title,
+        youtube_id: film.id,
+        type: film.type,
+        description: film.description,
+      })
+      .eq("youtube_id", originalId)
+      .select("id, title, youtube_id, type, description, sort_order")
+      .maybeSingle();
+
+    if (error || !data) {
+      console.error("The film could not be updated in Supabase.", error || "No matching film was updated.");
+      return "This film could not be updated. Check the Supabase update policy and try again.";
+    }
+
+    const updatedFilm = {
+      id: data.youtube_id,
+      title: data.title,
+      type: data.type,
+      description: data.description,
+      sortOrder: data.sort_order,
+    };
+    setFilms((currentFilms) => currentFilms.map((currentFilm) => (
+      currentFilm.id === originalId ? updatedFilm : currentFilm
+    )));
+    setPlayingFilm((currentFilm) => (
+      currentFilm?.id === originalId ? updatedFilm : currentFilm
+    ));
+    setEditingFilm(null);
+    setDialogMode(null);
+    setAppError("");
     return null;
   }
 
@@ -2433,13 +2540,13 @@ export default function App() {
       });
     } catch (notificationError) {
       console.error("The contact message was saved, but its email notification failed.", notificationError);
-      return { warning: "Your message was received, but the team email notification failed. Please also email info@filmybrothers.com." };
+      return { warning: "Your message was received, but the email notification failed. Please email filmybrothersofficial@gmail.com." };
     }
 
     if (!notificationResponse.ok) {
       const notificationError = await notificationResponse.json().catch(() => null);
       console.error("The contact message was saved, but its email notification failed.", notificationError);
-      return { warning: "Your message was received, but the team email notification failed. Please also email info@filmybrothers.com." };
+      return { warning: "Your message was received, but the email notification failed. Please email filmybrothersofficial@gmail.com." };
     }
 
     return null;
@@ -2460,6 +2567,23 @@ export default function App() {
       console.error("The newsletter subscription could not be saved.", error);
       return "Sign-up failed. Please try again in a moment.";
     }
+
+    try {
+      const notificationResponse = await fetch("/.netlify/functions/newsletter-notification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.toLowerCase() }),
+      });
+      if (!notificationResponse.ok) {
+        const notificationError = await notificationResponse.json().catch(() => null);
+        console.error("The newsletter sign-up was saved, but its email notification failed.", notificationError);
+        return { warning: "Your sign-up was saved, but the email notification failed. Please check the subscriber list in Supabase." };
+      }
+    } catch (notificationError) {
+      console.error("The newsletter sign-up was saved, but its email notification failed.", notificationError);
+      return { warning: "Your sign-up was saved, but the email notification failed. Please check the subscriber list in Supabase." };
+    }
+
     return null;
   }
 
@@ -2470,7 +2594,7 @@ export default function App() {
         <AdminWelcomeScreen />
       )}
       <main>
-        <Hero featuredFilm={films[0]} />
+        <Hero />
         <PosterGallery
           posters={carouselPosters}
           isLoading={postersLoading}
@@ -2488,7 +2612,12 @@ export default function App() {
           onPlayFilm={setPlayingFilm}
           onRemoveFilm={removeFilm}
           onReorderFilms={reorderFilms}
+          onEditFilm={(film) => {
+            setEditingFilm(film);
+            setDialogMode("edit");
+          }}
           onAddFilm={() => {
+            setEditingFilm(null);
             setAppError("");
             setDialogMode("add");
           }}
@@ -2522,10 +2651,15 @@ export default function App() {
       )}
       <AdminDialog
         mode={dialogMode}
-        onClose={() => setDialogMode(null)}
+        film={editingFilm}
+        onClose={() => {
+          setDialogMode(null);
+          setEditingFilm(null);
+        }}
         onModeChange={setDialogMode}
         onLogin={login}
         onAddFilm={addFilm}
+        onUpdateFilm={updateFilm}
         onRequestPasswordReset={requestPasswordReset}
         onResetPassword={resetPassword}
       />

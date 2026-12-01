@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap");
 
 :root {
   font-family: "DM Sans", sans-serif;
@@ -16,6 +16,7 @@
   --color-line: rgba(243, 240, 233, 0.14);
   --color-accent: #f4a261;
   --color-accent-soft: rgba(244, 162, 97, 0.18);
+  --heading-letter-spacing: 0.08em;
   --page-gutter: clamp(1.25rem, 7.2vw, 7.5rem);
 }
 
@@ -121,7 +122,7 @@ button {
 }
 
 .brand-name {
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -281,20 +282,12 @@ button {
   display: none;
 }
 
-.hero-backdrop,
 .hero-video-backdrop,
 .hero-shade {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.hero-backdrop {
-  z-index: 0;
-  object-fit: cover;
-  opacity: 0.3;
-  pointer-events: none;
 }
 
 .hero-video-backdrop {
@@ -357,9 +350,10 @@ button {
 
 .hero h1,
 .section-heading h2 {
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-weight: 500;
-  letter-spacing: -0.075em;
+  letter-spacing: var(--heading-letter-spacing);
+  text-transform: uppercase;
 }
 
 .hero h1 {
@@ -509,7 +503,7 @@ button {
   margin: 0;
   font-size: clamp(2.5rem, 5.5vw, 5.6rem);
   line-height: 1.02;
-  text-transform: capitalize;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -568,6 +562,7 @@ button {
 
 .film-drag-handle,
 .film-order-button,
+.film-edit-button,
 .film-remove-button {
   padding: 0.5rem 0.75rem;
   border: 1px solid rgba(255, 255, 255, 0.55);
@@ -593,6 +588,11 @@ button {
   margin-left: auto;
 }
 
+.film-edit-button {
+  border-color: rgba(244, 162, 97, 0.58);
+  color: var(--color-accent);
+}
+
 .film-order-button {
   min-width: 2rem;
   padding-right: 0.55rem;
@@ -603,6 +603,8 @@ button {
 .film-drag-handle:focus-visible,
 .film-order-button:hover,
 .film-order-button:focus-visible,
+.film-edit-button:hover,
+.film-edit-button:focus-visible,
 .film-remove-button:hover,
 .film-remove-button:focus-visible {
   border-color: var(--color-accent);
@@ -767,10 +769,11 @@ button {
 
 .film-caption h3 {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   font-weight: 500;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--heading-letter-spacing);
+  text-transform: uppercase;
   transition: color 250ms ease, transform 350ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
@@ -910,10 +913,10 @@ button {
 .story-section-heading h2,
 .compact-section-heading h2 {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: clamp(0.88rem, 1.75vw, 1.3rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--heading-letter-spacing);
   line-height: 1.45;
   text-transform: uppercase;
 }
@@ -1205,10 +1208,10 @@ button {
 
 .story-profile h3 {
   margin: 0 0 0.75rem;
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: clamp(1rem, 1.7vw, 1.38rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--heading-letter-spacing);
   line-height: 1.25;
   text-transform: uppercase;
 }
@@ -1289,9 +1292,10 @@ button {
 .contact-form-panel > h2 {
   margin: 0 0 1.5rem;
   color: #f3f0e9;
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: clamp(1.6rem, 3vw, 2.45rem);
   font-weight: 800;
+  letter-spacing: var(--heading-letter-spacing);
   line-height: 1.1;
   text-transform: uppercase;
 }
@@ -1463,9 +1467,9 @@ button {
 
 .newsletter h2 {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: 1rem;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--heading-letter-spacing);
   text-transform: uppercase;
 }
 
@@ -1558,9 +1562,11 @@ button {
   gap: 0.65rem;
   margin: 0 0 0.75rem;
   color: var(--color-accent);
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
+  letter-spacing: var(--heading-letter-spacing);
+  text-transform: uppercase;
 }
 
 .footer-details h2 svg {
@@ -1576,6 +1582,19 @@ button {
   font-size: 0.82rem;
   line-height: 1.7;
   overflow-wrap: anywhere;
+}
+
+.footer-details .footer-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.footer-whatsapp-link svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  color: #25d366;
 }
 
 .footer-details a:hover,
@@ -1759,10 +1778,12 @@ button {
 
 .news-event-link h3 {
   margin: 0.55rem 0 0.8rem;
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: clamp(1.15rem, 2vw, 1.55rem);
   font-weight: 500;
+  letter-spacing: var(--heading-letter-spacing);
   line-height: 1.25;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -1872,10 +1893,11 @@ button {
 
 .video-dialog-heading h2 {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: clamp(1rem, 3vw, 1.35rem);
   font-weight: 500;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--heading-letter-spacing);
+  text-transform: uppercase;
 }
 
 .video-dialog .dialog-close {
@@ -1920,10 +1942,11 @@ button {
 
 .admin-dialog h2 {
   margin: 1.25rem 0 0.6rem;
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: clamp(2rem, 7vw, 2.7rem);
   font-weight: 500;
-  letter-spacing: -0.07em;
+  letter-spacing: var(--heading-letter-spacing);
+  text-transform: uppercase;
 }
 
 .dialog-description {
@@ -1953,7 +1976,8 @@ button {
 }
 
 .admin-dialog input,
-.admin-dialog select {
+.admin-dialog select,
+.admin-dialog textarea {
   width: 100%;
   padding: 0.9rem 1rem;
   border: 1px solid var(--color-line);
@@ -1970,11 +1994,21 @@ button {
 }
 
 .admin-dialog input:focus,
-.admin-dialog select:focus {
+.admin-dialog select:focus,
+.admin-dialog textarea:focus {
   border-color: var(--color-accent);
 }
 
+.admin-dialog textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
 .admin-dialog input::placeholder {
+  color: #77756f;
+}
+
+.admin-dialog textarea::placeholder {
   color: #77756f;
 }
 
@@ -2109,7 +2143,7 @@ button {
   border: 1px solid var(--color-accent);
   border-radius: 50%;
   color: var(--color-accent);
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: 1.1rem;
   font-weight: 800;
   letter-spacing: -0.08em;
@@ -2132,11 +2166,12 @@ button {
 
 .welcome-screen-content h2 {
   margin: 1.35rem 0 1.7rem;
-  font-family: "Manrope", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: clamp(3rem, 9.5vw, 7.5rem);
   font-weight: 500;
-  letter-spacing: -0.085em;
+  letter-spacing: var(--heading-letter-spacing);
   line-height: 0.98;
+  text-transform: uppercase;
 }
 
 .welcome-screen-content h2 span {
@@ -2719,10 +2754,6 @@ body.motion-ready .reveal-on-scroll.is-visible {
 
   .hero-video-backdrop {
     display: none;
-  }
-
-  .hero-backdrop {
-    opacity: 0.56;
   }
 
   body.motion-ready .reveal-on-scroll,

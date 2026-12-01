@@ -70,7 +70,7 @@ export default async function contactNotification(request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
-  const to = process.env.CONTACT_NOTIFICATION_TO || "info@filmybrothers.com";
+  const to = process.env.CONTACT_NOTIFICATION_TO || "filmybrothersofficial@gmail.com";
   if (!apiKey || !from) {
     console.error("Contact email is not configured. Set RESEND_API_KEY and CONTACT_FROM_EMAIL.");
     return respond(503, { error: "Contact email notifications are not configured." });
