@@ -875,7 +875,7 @@ function PosterGallery({
       setActiveIndex((index) => (
         ((index ?? publishedPosters.length - 1) - 1 + publishedPosters.length) % publishedPosters.length
       ));
-    }, 4500);
+    }, 3500);
     return () => window.clearInterval(timerId);
   }, [publishedPosters.length, reduceMotion]);
 
