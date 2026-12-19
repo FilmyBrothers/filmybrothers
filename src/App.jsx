@@ -39,23 +39,7 @@ const storyCards = [
   {
     title: "About Us",
     image: "/filmy-brothers-logo.png",
-    description: "Filmy Brothers is a pioneering Indian film production company founded by the visionary producer and entrepreneur, Rajat Kumar. With a deep passion for storytelling and a commitment to nurturing fresh talent, we are dedicated to elevating Indian cinema to new heights. Established in 2015, we specialize in producing not only feature films but also captivating short films. Our core mission at Filmy Brothers is to discover and cultivate new talent from every corner of the country, empowering diverse voices to redefine Indian cinema with originality, creativity, and innovation.",
-  },
-  {
-    title: "Founder",
-    image: "https://img1.wsimg.com/isteam/ip/0524fa53-f273-48a9-8b1e-fd605178a740/WhatsApp%20Image%202025-08-11%20at%2015.59.40_c907fc94.jpg/:/cr=t:8.34%25,l:0%25,w:100%25,h:71.07%25/rs=w:730,h:730,cg:true",
-    description: "Rajat Kumar, a first-generation filmmaker, discovered his passion for Indian cinema from a young age. Despite not having a background in the industry, his determination and enthusiasm have enabled him to carve out a unique niche within the Indian film industry. As the founder of M/S Filmy Brothers, he has been instrumental in producing critically acclaimed web series like DELHI CRIME (2022–2025) and JAMTARA: SABKA NUMBER AYEGA (2022), along with films such as FUKREY 3 (2023) and CAPTAIN MILLER (2024), as well as a variety of short films.",
-    link: "https://www.imdb.com/name/nm11473645/?ref_=ext_shr_lnk",
-  },
-  {
-    title: "CEO",
-    image: "https://img1.wsimg.com/isteam/ip/0524fa53-f273-48a9-8b1e-fd605178a740/blob-52c5245.png/:/cr=t:12.5%25,l:0%25,w:100%25,h:75%25/rs=w:730,h:730,cg:true",
-    description: "Mukesh Chandra Pandey is an experienced Project Head, Supervising Producer, and Head of Production with over a decade of experience in television, OTT, and digital content production. He has successfully managed and supervised numerous fiction series, mini-series, episodic shows, and large-scale productions for leading broadcasters and streaming platforms, including Star Plus, Sun TV Network, Zee TV, Zee Studios, Hotstar, Jio Studios, Hungama, Voot, Sony TV, Colors, Dangal TV, Star Bharat, MTV, and more. As part of the Filmy Brothers team, Mukesh has been instrumental in producing engaging short films that resonate with audiences of Indian cinema. With expertise in production planning, budgeting, crew management, scheduling, execution, and delivery, Mukesh has played a key role in bringing various successful television and OTT projects to viewers across India.",
-  },
-  {
-    title: "Business Head",
-    image: "https://img1.wsimg.com/isteam/ip/0524fa53-f273-48a9-8b1e-fd605178a740/1000300042.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:72.25%25/rs=w:730,h:730,cg:true/fx-gs",
-    description: "Payal Sharma is a dynamic professional with a strong understanding of business development, strategic planning and relationship management. With a keen interest in the entertainment industry, she brings a focused and result-oriented approach to building business opportunities and fostering long-term partnerships. As the Business Head at Filmy Brothers, Payal plays a key role in driving business growth, developing strategic collaborations and managing relationships with industry partners, brands, studios and other stakeholders. Her approach combines business acumen with an understanding of the evolving entertainment landscape, helping Filmy Brothers expand its creative and commercial opportunities.",
+    description: "Filmy Brothers is an Indian film production company dedicated to elevating Indian cinema through engaging stories and fresh talent. Established in 2015, the company produces feature films and short films, creating opportunities for diverse voices to share their stories with audiences.",
   },
 ];
 
